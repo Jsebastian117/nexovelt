@@ -1,13 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SesionController;
 
-/*
-|--------------------------------------------------------------------------
-| PERSONA 1 (rama base): sesión y roles
-|--------------------------------------------------------------------------
-| Aquí van /registro, /login y /logout. Los agrega la persona 1.
-*/
+Route::middleware('guest')->group(function () {
+    Route::get('/registro', [SesionController::class, 'mostrarRegistro'])->name('registro');
+    Route::post('/registro', [SesionController::class, 'registrar']);
+    Route::get('/login', [SesionController::class, 'mostrarLogin'])->name('login');
+    Route::post('/login', [SesionController::class, 'login']);
+});
+
+Route::post('/logout', [SesionController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 
 /*
