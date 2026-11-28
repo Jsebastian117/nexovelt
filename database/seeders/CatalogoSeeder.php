@@ -65,6 +65,26 @@ class CatalogoSeeder extends Seeder
             'Memoria RAM DDR5 16 GB' => 'RAMDDR516GB.jpg',
             'SSD 1 TB' => 'SSD1TB.jpg',
             'Tarjeta gráfica RTX 4060 8 GB' => 'rtx4060.jpg',
+            'PC gamer Ryzen 5' => 'pc_gamer_ryzen5.jpg',
+            'PC para desarrollo Core i7' => 'pc_desarrollo_i7.jpg',
+            'PC de oficina Core i3' => 'pc_oficina_i3.jpg',
+
+            'Portátil gamer 15.6 pulgadas' => 'portatil_gamer_156.jpg',
+            'Portátil 14 pulgadas Core i5' => 'portatil_14_i5.jpg',
+            'Portátil básico 15.6 pulgadas' => 'portatil_basico_156.jpg',
+            'Monitor 24 pulgadas 144 Hz' => 'monitor_24_144hz.jpg',
+            'Monitor 27 pulgadas 4K' => 'monitor_27_4k.jpg',
+            'Monitor 22 pulgadas Full HD' => 'monitor_22_fhd.jpg',
+            'Teclado mecánico RGB' => 'teclado_mecanico_rgb.jpg',
+            'Teclado inalámbrico silencioso' => 'teclado_inalambrico.jpg',
+            'Mouse gamer 12000 DPI' => 'mouse_gamer_12000dpi.jpg',
+            'Mouse inalámbrico ergonómico' => 'mouse_inalambrico.jpg',
+            'Silla gamer reclinable' => 'silla_gamer_reclinable.jpg',
+            'Silla ergonómica de oficina' => 'silla_ergonomica.jpg',
+            'Escritorio gamer con soporte' => 'escritorio_gamer.jpg',
+            'Escritorio de oficina 120 cm' => 'escritorio_oficina_120.jpg',
+            'Tira de luces LED RGB 5 m' => 'tira_led_rgb_5m.jpg',
+            'Lámpara LED de escritorio' => 'lampara_led.jpg'
         ];
 
         foreach ($productos as [$nombre, $descripcion, $precio, $stock, $idCategoria, $idMarca, $usos]) {

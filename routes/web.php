@@ -11,12 +11,14 @@ Route::get('/catalogo/{uso?}', [TiendaController::class, 'catalogo'])->name('cat
 Route::get('/producto/{id}', [TiendaController::class, 'show'])->name('producto.show');
 
 // --- RUTAS DEL ADMIN (TU PARTE) ---
-Route::get('/admin/productos', [AdminProductoController::class, 'index'])->name('admin.productos');
-Route::get('/admin/productos/crear', [AdminProductoController::class, 'create'])->name('admin.productos.create');
-Route::post('/admin/productos', [AdminProductoController::class, 'store'])->name('admin.productos.store');
-Route::delete('/admin/productos/{id}', [AdminProductoController::class, 'destroy'])->name('admin.productos.destroy');
-Route::get('/admin/productos/{id}/editar', [AdminProductoController::class, 'edit'])->name('admin.productos.edit');
-Route::put('/admin/productos/{id}', [AdminProductoController::class, 'update'])->name('admin.productos.update');
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/productos', [AdminProductoController::class, 'index'])->name('admin.productos');
+    Route::get('/admin/productos/crear', [AdminProductoController::class, 'create'])->name('admin.productos.create');
+    Route::post('/admin/productos', [AdminProductoController::class, 'store'])->name('admin.productos.store');
+    Route::delete('/admin/productos/{id}', [AdminProductoController::class, 'destroy'])->name('admin.productos.destroy');
+    Route::get('/admin/productos/{id}/editar', [AdminProductoController::class, 'edit'])->name('admin.productos.edit');
+    Route::put('/admin/productos/{id}', [AdminProductoController::class, 'update'])->name('admin.productos.update');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/registro', [SesionController::class, 'mostrarRegistro'])->name('registro');

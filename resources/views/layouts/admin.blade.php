@@ -12,7 +12,10 @@
     <a class="logo" href="{{ route('admin.productos') }}">Nexovelt | Admin</a>
     <nav class="menu">
       <a href="{{ route('inicio') }}">Ir a la Tienda</a>
-      <a href="#">Cerrar Sesión</a>
+      <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+     @csrf
+   <button type="submit" class="boton-borde">Cerrar Sesión</button>
+   </form>
     </nav>
   </header>
 

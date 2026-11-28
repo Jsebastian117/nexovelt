@@ -1,0 +1,120 @@
+/* Fondo con tu imagen, centrando la tarjeta */
+.auth-pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(10, 16, 28, 0.65), rgba(10, 16, 28, 0.65)),
+    url('../img/form.jpg') center / cover no-repeat;
+}
+
+/* La tarjeta */
+.auth-caja {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  box-sizing: border-box;
+  background: rgba(18, 28, 44, 0.88);
+  border: 1px solid #2a3a52;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+
+.auth-logo {
+  display: block;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #3b9bff;
+  text-decoration: none;
+}
+
+.auth-caja h2 {
+  margin: 0 0 26px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #c9d4e3;
+}
+
+/* Cada campo: etiqueta arriba, input debajo */
+.auth-campo {
+  margin-bottom: 18px;
+}
+
+.auth-campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #c9d4e3;
+}
+
+.auth-campo input {
+  width: 100%;
+  padding: 11px 13px;
+  box-sizing: border-box;
+  border: 1px solid #2a3a52;
+  border-radius: 8px;
+  background: #0e1726;
+  color: #fff;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-campo input:focus {
+  outline: none;
+  border-color: #3b9bff;
+  box-shadow: 0 0 0 3px rgba(59, 155, 255, 0.25);
+}
+
+.auth-error {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #ff6b6b;
+}
+
+/* Botón con efecto hover */
+.auth-boton {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2f8cff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.auth-boton:hover {
+  background: #1f78e8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(47, 140, 255, 0.4);
+}
+
+.auth-boton:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.auth-enlace {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #c9d4e3;
+}
+
+.auth-enlace a {
+  color: #3b9bff;
+  text-decoration: none;
+}
+
+.auth-enlace a:hover {
+  text-decoration: underline;
+}
