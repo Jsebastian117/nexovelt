@@ -31,7 +31,7 @@ class SesionController extends Controller
         Auth::login($usuario);
         $request->session()->regenerate();
 
-        return redirect('/');
+        return redirect()->intended('/');
     }
 
     public function mostrarLogin()
