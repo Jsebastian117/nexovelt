@@ -4,8 +4,7 @@
     <section class="principal">
       <h1>Arma el setup perfecto para ti</h1>
       <p>empieza a armar tu setup ideal y pidelo con lo que escogiste, arma tu setup ya.</p>
-      <a class="boton-grande" href="#">Armar mi setup</a>
-    </section>
+<a class="boton-grande" href="{{ route('armador.index') }}">Armar mi setup</a>    </section>
 
     <section class="destacados">
       <h2>Productos destacados</h2>

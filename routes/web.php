@@ -39,4 +39,6 @@ Route::post('/logout', [SesionController::class, 'logout'])
 |--------------------------------------------------------------------------
 | Solo la persona 3 toca este bloque.
 */
-Route::get('/armador', [ArmadorController::class, 'index'])->name('armador.index');
+Route::get('/armador', [ArmadorController::class, 'index'])
+    ->middleware('auth')
+    ->name('armador.index');
