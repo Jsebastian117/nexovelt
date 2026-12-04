@@ -7,7 +7,7 @@
 </head>
 <body>
     <div class="top-bar">
-        <h2>Armador 2D de Setup (32 componentes)</h2>
+        <h2>Armador de Setup</h2>
         <a class="btn-volver" href="{{ route('inicio') }}">← Volver a Nexovelt</a>
     </div>
 
@@ -33,7 +33,8 @@
             @if ($presetActivo && isset($presets[$presetActivo]))
                 Preset: <strong>{{ $presets[$presetActivo]['titulo'] }}</strong>.
             @endif
-            Consumo estimado: <strong>{{ $consumo }}W</strong>.
+            Consumo estimado: <strong>{{ $consumo }}W</strong> ·
+            Total: <strong>$ {{ number_format($precioTotal, 0, ',', '.') }}</strong>.
         </div>
     @endif
 
@@ -51,7 +52,7 @@
                         <option value="">-- Seleccionar --</option>
                         @foreach ($porCategoria[$clave] ?? [] as $item)
                             <option value="{{ $item['id'] }}" {{ optional($seleccion[$clave])['id'] === $item['id'] ? 'selected' : '' }}>
-                                {{ $item['nombre'] }}
+                                {{ $item['nombre'] }} — $ {{ number_format($item['precio'], 0, ',', '.') }}
                             </option>
                         @endforeach
                     </select>
@@ -131,11 +132,19 @@
 
             <div class="lista-piezas">
                 @foreach ($categorias as $clave => $titulo)
-                    <div><strong>{{ $titulo }}:</strong> {{ $seleccion[$clave]['nombre'] ?? 'Sin seleccionar' }}</div>
+                    <div>
+                        <strong>{{ $titulo }}:</strong>
+                        {{ $seleccion[$clave]['nombre'] ?? 'Sin seleccionar' }}
+                        @if ($seleccion[$clave])
+                            <span style="float:right;">$ {{ number_format($seleccion[$clave]['precio'], 0, ',', '.') }}</span>
+                        @endif
+                    </div>
                 @endforeach
                 <div class="consumo-box">Consumo estimado: {{ $consumo }}W</div>
+                <div class="total-box">Total del Setup: $ {{ number_format($precioTotal, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
 </body>
+</html>
 </html>
